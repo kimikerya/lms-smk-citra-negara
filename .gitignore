@@ -1,0 +1,13 @@
+# Environment and local secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local data and generated files
+**/.local/
+**/node_modules/
+**/.next/
+**/coverage/
+**/test-results/
+**/playwright-report/
+*.log

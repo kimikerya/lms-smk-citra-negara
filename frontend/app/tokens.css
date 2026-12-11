@@ -1,0 +1,70 @@
+/* Citra Modern: design contract from the supplied FE handoff. */
+:root {
+  --primary: #5996FF;
+  --secondary: #D0E7E6;
+  --tertiary: #92EEFF;
+  --text-primary: #172033;
+  --text-secondary: #596273;
+  --text-muted: #737C8C;
+  --background: #F7F9FC;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --border: #E2E6EC;
+  --border-strong: #CBD1DA;
+  --success: #22C55E;
+  --success-bg: #DCFCE7;
+  --success-text: #166534;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --danger-bg: #FEE2E2;
+  --danger-text: #991B1B;
+  --info: #3B82F6;
+  --primary-soft: #EAF2FF;
+  --link: #005BBF;
+  --primary-hover: #80AEFF;
+  --primary-contrast: #102652;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --sidebar-width: 260px;
+  --topbar-height: 72px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --shadow-card: 0 1px 2px rgba(16,24,40,.04);
+  --font-jakarta: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", Arial, sans-serif;
+  /* Compatibility aliases keep the existing shared components working. */
+  --foreground: var(--text-primary);
+  --muted: var(--text-secondary);
+  --blue: var(--link);
+  --card: var(--surface);
+}
+
+:root[data-theme="dark"] {
+  --primary: #6EA6FF;
+  --secondary: #78BDBC;
+  --tertiary: #77DDEA;
+  --text-primary: #F1F5FF;
+  --text-secondary: #BCC8DB;
+  --text-muted: #91A0B8;
+  --background: #0F172A;
+  --surface: #18243B;
+  --surface-raised: #202E48;
+  --border: #2C3B57;
+  --border-strong: #455979;
+  --success: #4ADE80;
+  --success-bg: #123B2B;
+  --success-text: #9EF2B5;
+  --warning: #FBBF24;
+  --danger: #FB7185;
+  --danger-bg: #4A202B;
+  --danger-text: #FFB4BE;
+  --info: #78B7FF;
+  --primary-soft: #1D355C;
+  --link: #8AB8FF;
+  --primary-hover: #8AB8FF;
+  --primary-contrast: #0B1730;
+  --shadow-card: 0 1px 2px rgba(0,0,0,.24);
+}

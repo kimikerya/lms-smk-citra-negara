@@ -1,0 +1,58 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+
+# next.js
+/.next/
+/.next-form-tests/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/.local/
+CODEX_FRONTEND_HANDOFF.md
+
+# Suite E2E hanya dipakai untuk pengembangan lokal.
+/tests/
+/playwright.curriculum.config.ts
+/playwright.monitoring.config.ts
+
+# Catatan dan konfigurasi pengembangan lokal.
+/docs/
+/AGENTS.md
+/playwright*.config.ts
