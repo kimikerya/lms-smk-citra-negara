@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strconv"
 
 	"github.com/joho/godotenv"
 )
@@ -16,6 +17,7 @@ type Config struct {
 	DBUser     string
 	DBPassword string
 	DBName     string
+	DBTLS      bool
 	JWTSecret  string
 }
 
@@ -26,13 +28,24 @@ func Load() (Config, error) {
 		return Config{}, fmt.Errorf("file .env tidak dapat dibaca; periksa formatnya")
 	}
 
+	appPort := getEnv("PORT", getEnv("APP_PORT", "8080"))
+	dbTLS := false
+	if value := os.Getenv("DB_TLS"); value != "" {
+		var err error
+		dbTLS, err = strconv.ParseBool(value)
+		if err != nil {
+			return Config{}, fmt.Errorf("DB_TLS harus bernilai true atau false")
+		}
+	}
+
 	cfg := Config{
-		AppPort:    getEnv("APP_PORT", "8080"),
+		AppPort:    appPort,
 		DBHost:     getEnv("DB_HOST", "127.0.0.1"),
 		DBPort:     getEnv("DB_PORT", "3306"),
 		DBUser:     getEnv("DB_USER", "root"),
 		DBPassword: os.Getenv("DB_PASSWORD"),
 		DBName:     os.Getenv("DB_NAME"),
+		DBTLS:      dbTLS,
 		JWTSecret:  os.Getenv("AUTH_JWT_SECRET"),
 	}
 

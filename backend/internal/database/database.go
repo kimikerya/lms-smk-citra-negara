@@ -19,6 +19,9 @@ func Open(cfg config.Config) (*sql.DB, error) {
 	mysqlConfig.Net, mysqlConfig.Addr = "tcp", net.JoinHostPort(cfg.DBHost, cfg.DBPort)
 	mysqlConfig.DBName, mysqlConfig.ParseTime = cfg.DBName, true
 	mysqlConfig.Loc = time.UTC
+	if cfg.DBTLS {
+		mysqlConfig.TLSConfig = "true"
+	}
 	mysqlConfig.Timeout = 5 * time.Second
 	mysqlConfig.ReadTimeout, mysqlConfig.WriteTimeout = 15*time.Second, 15*time.Second
 	mysqlConfig.Collation = "utf8mb4_unicode_ci"
