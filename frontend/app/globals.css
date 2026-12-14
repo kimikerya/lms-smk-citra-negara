@@ -109,13 +109,13 @@ input::placeholder { color: #96a0b2; }
 .page-heading h1 { font-size: 32px; line-height: 40px; }
 .date-label { display: flex; gap: 8px; align-items: center; color: var(--text-muted); font-size: 12px; flex-shrink: 0; }
 .date-label svg { width: 15px; }
-.welcome-card { background: #195acb; color: #fff; padding: 29px 32px; border-radius: 13px; display: flex; justify-content: space-between; position: relative; overflow: hidden; min-height: 215px; }
+.welcome-card { background: var(--primary); color: var(--primary-contrast); padding: 29px 32px; border-radius: 13px; display: flex; justify-content: space-between; position: relative; overflow: hidden; min-height: 215px; }
 .welcome-card h2 { font-size: 26px; font-weight: 600; margin: 12px 0 8px; letter-spacing: -.5px; }
 .welcome-card p { color: #d2e2ff; font-size: 12px; max-width: 450px; }
-.welcome-tag { display: inline-block; padding: 3px 10px; border-radius: 5px; background: #ffffff1c; color: #dceaff; font-size: 12px; }
+.welcome-tag { display: inline-block; padding: 3px 10px; border-radius: 5px; background: color-mix(in srgb, var(--primary-contrast) 14%, transparent); color: color-mix(in srgb, var(--primary-contrast) 86%, transparent); font-size: 12px; }
 .welcome-card .button { min-height: 34px; padding: 7px 13px; font-size: 12px; margin-top: 8px; }
 .welcome-card .button svg { width: 14px; }
-.welcome-art { align-self: center; margin-right: 45px; color: #ffffffc2; transform: rotate(-8deg); border-radius: 28px; background: #ffffff0d; padding: 20px; box-shadow: 0 0 0 24px #ffffff04, 0 0 0 48px #ffffff03; }
+.welcome-art { align-self: center; margin-right: 45px; color: color-mix(in srgb, var(--primary-contrast) 78%, transparent); transform: rotate(-8deg); border-radius: 28px; background: color-mix(in srgb, var(--primary-contrast) 6%, transparent); padding: 20px; box-shadow: 0 0 0 24px color-mix(in srgb, var(--primary-contrast) 5%, transparent), 0 0 0 48px color-mix(in srgb, var(--primary-contrast) 3%, transparent); }
 .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0; }
 .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; display: flex; align-items: center; gap: 14px; }
 .stat-card > div { flex: 1; }
