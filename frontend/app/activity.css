@@ -4,3 +4,8 @@
 .attention-list{list-style:none;margin:0;padding:0}.attention-list li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid #e4e9f2}.attention-list li>div{min-width:0}.attention-list h3{margin:10px 0 6px;overflow-wrap:anywhere}.attention-list p{margin:4px 0}.attention-list small{color:var(--text-secondary)}.attention-list .button{flex-shrink:0}.attention-panel{margin-bottom:24px}@media(max-width:650px){.attention-list li{align-items:flex-start;flex-direction:column}.attention-panel .section-heading{align-items:flex-start;gap:12px}}
 
 :root[data-theme="dark"] .activity-subtext{color:var(--text-muted)}:root[data-theme="dark"] .activity-review,:root[data-theme="dark"] .attention-list li{border-color:var(--border)}:root[data-theme="dark"] .activity-class-bar progress{background:var(--surface-raised)}:root[data-theme="dark"] .activity-class-bar progress::-webkit-progress-bar{background:var(--surface-raised)}:root[data-theme="dark"] .activity-donut-legend button[aria-pressed=true]{background:var(--primary-soft);border-color:var(--primary)}
+
+/* Brand accent overrides for the activity report. */
+.activity-class-bar progress{accent-color:var(--primary)}
+.activity-class-bar progress::-webkit-progress-value,.activity-class-bar progress::-moz-progress-bar{background:var(--primary)}
+.activity-donut-legend button[aria-pressed=true]{background:var(--primary-soft);border-color:var(--primary)}

@@ -28,9 +28,9 @@ h3 { font-size: 16px; font-weight: 650; }
 .brand small { display: block; font-size: 12px; color: var(--muted); letter-spacing: .1px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-primary); font-size: 14px; font-weight: 650; transition: background .15s, transform .15s; }
 .button:hover { background: var(--primary-soft); }
-.button.primary { background: var(--primary); color: var(--text-primary); border-color: var(--primary); }
+.button.primary { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
 .button.primary:hover { background: var(--primary-hover); }
-.button.white { color: #1649a8; background: white; border-color: white; }
+.button.white { color: var(--link); background: var(--surface); border-color: var(--surface); }
 .button-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .icon-button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--muted); }
 .icon-button:hover { background: var(--primary-soft); color: var(--blue); }
@@ -81,7 +81,7 @@ input::placeholder { color: #96a0b2; }
 .nav-heading { color: var(--text-muted); font-size: 12px; font-weight: 700; letter-spacing: 1.8px; margin: 0 15px 13px; }
 .sidebar nav { display: grid; gap: 6px; }
 .nav-item { display: flex; align-items: center; gap: 12px; border-radius: var(--radius-md); padding: 12px 15px; font-size: 14px; font-weight: 550; color: var(--text-secondary); min-height: 43px; }
-.nav-item:hover { background: #f5f8ff; color: var(--blue); }
+.nav-item:hover { background: var(--primary-soft); color: var(--blue); }
 .nav-item.active { background: var(--primary); color: var(--text-primary); font-weight: 600; }
 .nav-dot { margin-left: auto; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
 .sidebar-bottom { margin-top: auto; padding-top: 28px; }
@@ -124,7 +124,7 @@ input::placeholder { color: #96a0b2; }
 .stat-card > svg { color: #9aabc2; width: 16px; }
 .stat-card:hover { border-color: #b5cdf7; }
 .stat-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: var(--radius-lg); flex-shrink: 0; }
-.blue { background: #edf4ff; color: #3f7bd4; }
+.blue { background: var(--primary-soft); color: var(--link); }
 .violet { background: #f1edff; color: #8866ce; }
 .amber { background: #fff6e5; color: #c7942f; }
 .panel { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); padding: 24px; margin-bottom: 24px; }
@@ -217,7 +217,7 @@ td { padding: 12px 24px; border-top: 1px solid #edf0f6; font-size: 12px; color: 
 .error-page { min-height: 100dvh; padding: 30px; display: grid; place-items: center; }
 .error-page > .panel { width: 100%; max-width: 540px; padding: 40px; }
 .menu-toggle { display: none; }
-.skip-link { position: fixed; top: -70px; left: 10px; background: white; color: var(--blue); padding: 10px; z-index: 100; }
+.skip-link { position: fixed; top: -70px; left: 10px; background: var(--surface); color: var(--blue); padding: 10px; z-index: 100; }
 .skip-link:focus { top: 10px; }
 .skip-link:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 .skeleton { background: #e9edf5; border-radius: 10px; animation: pulse 1.5s ease-in-out infinite; }
@@ -298,7 +298,7 @@ td { padding: 12px 24px; border-top: 1px solid #edf0f6; font-size: 12px; color: 
 .theme-toggle:hover { color: var(--blue); background: var(--primary-soft); border-color: var(--primary); }
 .theme-toggle svg { width: 17px; height: 17px; }
 
-/* Dark mode keeps blue, teal, and cyan as the only visual brand accents. */
+/* Dark mode keeps orange and peach as the visual brand accents. */
 :root[data-theme="dark"] body { background: var(--background); color: var(--text-primary); }
 :root[data-theme="dark"] .login-panel, :root[data-theme="dark"] .visual-card { background: var(--surface); color: var(--text-primary); }
 :root[data-theme="dark"] .visual-line, :root[data-theme="dark"] .skeleton { background: var(--surface-raised); }
