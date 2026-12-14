@@ -16,6 +16,7 @@ export async function saveUser(id: number | null, _previous: FormState, data: Fo
     const user = Object.fromEntries(csvColumns.map(key => [key, key === "password" ? String(data.get(key) ?? "") : formText(data, key)])) as ImportUser;
     if (id !== null) {
       const existing = await backend<UserDetail>(`/api/users/${positiveID(id)}`, { token: session.token });
+      user.login_id = existing.login_id;
       user.role = existing.role; user.status = existing.status;
       user.nik = existing.nik ?? "";
       if (existing.role === "admin") user.nuptk = existing.nuptk ?? "";
