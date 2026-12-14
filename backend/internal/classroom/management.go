@@ -192,6 +192,10 @@ func validateClass(ctx context.Context, q database.Querier, in *CreateInput) err
 			return membershipError("Pilih tahun ajaran dan jenjang yang tersedia.")
 		}
 	}
+	var lockedYear uint64
+	if err := q.QueryRowContext(ctx, "SELECT id FROM academic_years WHERE id=? FOR UPDATE", in.AcademicYearID).Scan(&lockedYear); err != nil {
+		return err
+	}
 	if in.MajorID != nil {
 		var count int
 		if err := q.QueryRowContext(ctx, "SELECT COUNT(*) FROM majors WHERE id=? AND is_active=TRUE", *in.MajorID).Scan(&count); err != nil {

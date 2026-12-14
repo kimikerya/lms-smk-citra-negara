@@ -15,6 +15,7 @@ import (
 	"log"
 	"net/http"
 	"net/mail"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"time"
@@ -214,7 +215,7 @@ func (h *Handler) Update(w http.ResponseWriter, r *http.Request) {
 }
 
 // Validate/hash before the transaction. Every row commits together, including profiles.
-func (s *Service) Import(ctx context.Context, items []CreateInput) (int, error) {
+func (s *Service) Import(ctx context.Context, actorID uint64, filename string, items []CreateInput) (int, error) {
 	if len(items) == 0 || len(items) > 50 {
 		return 0, inputError("Import menerima 1–50 pengguna per berkas.")
 	}
@@ -235,22 +236,74 @@ func (s *Service) Import(ctx context.Context, items []CreateInput) (int, error) 
 				return err
 			}
 		}
-		return nil
+		metadata, err := json.Marshal(map[string]any{
+			"filename":  safeUserImportFilename(filename),
+			"mode":      "users",
+			"rows":      len(items),
+			"succeeded": len(items),
+			"failed":    0,
+			"result":    map[string]int{"users_created": len(items)},
+		})
+		if err != nil {
+			return err
+		}
+		_, err = q.ExecContext(ctx, `INSERT INTO audit_logs(actor_user_id,action,entity_type,metadata_json) VALUES (?, 'users_imported', 'import', ?)`, actorID, string(metadata))
+		return err
 	})
 	if err != nil {
 		return 0, err
 	}
 	return len(items), nil
 }
+func (s *Service) recordImportFailure(ctx context.Context, actorID uint64, filename string, count int) {
+	metadata, err := json.Marshal(map[string]any{
+		"filename":  safeUserImportFilename(filename),
+		"mode":      "users",
+		"rows":      count,
+		"succeeded": 0,
+		"failed":    count,
+	})
+	if err == nil {
+		_, err = s.repository.db.ExecContext(ctx, `INSERT INTO audit_logs(actor_user_id,action,entity_type,metadata_json) VALUES (?, 'users_import_failed', 'import', ?)`, actorID, string(metadata))
+	}
+	if err != nil {
+		log.Printf("record user import failure: %v", err)
+	}
+}
+func safeUserImportFilename(value string) string {
+	if value == "" {
+		return ""
+	}
+	value = filepath.Base(strings.ReplaceAll(value, "\\", "/"))
+	value = strings.Map(func(r rune) rune {
+		if r < 32 || r == 127 {
+			return -1
+		}
+		return r
+	}, value)
+	if utf8.RuneCountInString(value) > 120 {
+		value = string([]rune(value)[:120])
+	}
+	return value
+}
 func (h *Handler) Import(w http.ResponseWriter, r *http.Request) {
 	var in struct {
-		Users []CreateInput `json:"users"`
+		Users    []CreateInput `json:"users"`
+		Filename string        `json:"filename"`
 	}
 	if !decodeManagement(w, r, &in) {
 		return
 	}
-	count, err := h.service.Import(r.Context(), in.Users)
+	claims, ok := middleware.ClaimsFromContext(r.Context())
+	if !ok || claims.Role != "admin" {
+		writeError(w, http.StatusForbidden, "Akses khusus admin.")
+		return
+	}
+	count, err := h.service.Import(r.Context(), claims.UserID, in.Filename, in.Users)
 	if err != nil {
+		logCtx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+		defer cancel()
+		h.service.recordImportFailure(logCtx, claims.UserID, in.Filename, len(in.Users))
 		managementError(w, err)
 		return
 	}

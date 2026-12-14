@@ -50,7 +50,7 @@ export async function importUsers(_previous: FormState, data: FormData): Promise
   try {
     const rows = previewCSV(String(data.get("csv") ?? ""));
     if (rows.some(row => row.errors.length)) return { error: "Perbaiki semua baris yang bermasalah sebelum menyimpan." };
-    const result = await backend<{ count: number }>("/api/users/import", { token: session.token, method: "POST", body: { users: rows.map(row => row.user) } });
+    const result = await backend<{ count: number }>("/api/users/import", { token: session.token, method: "POST", body: { users: rows.map(row => row.user), filename: formText(data, "filename") } });
     count = result.count;
   } catch (error) { return { error: error instanceof Error && !("status" in error) ? error.message : mutationError(error) }; }
   revalidatePath("/pengguna"); revalidatePath("/dashboard");

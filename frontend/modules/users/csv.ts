@@ -5,9 +5,42 @@ export const csvColumns = ["login_id", "full_name", "email", "role", "password",
 export type ImportUser = Record<typeof csvColumns[number], string> & { status: string };
 export type PreviewRow = { row: number; user: ImportUser; errors: string[] };
 export const csvTemplate = csvColumns.filter(key => key !== "nik").join(",") + "\r\n";
-const aliases: Record<string, string> = { "id pengguna": "login_id", "nama lengkap": "full_name", "nama": "full_name", "alamat email": "email", "peran": "role", "peran pengguna": "role", "kata sandi": "password", "kata sandi awal": "password", "nip": "employee_id", "nomor pegawai": "employee_id", "nip / nomor pegawai": "employee_id", "tempat lahir": "birth_place", "tanggal lahir": "birth_date", "nomor hp": "phone", "no hp": "phone" };
-export function normalizeHeader(value: string) { const key = value.trim().toLowerCase(); return aliases[key] ?? key; }
+const aliases: Record<string, string> = {
+  "id pengguna": "login_id", "id siswa": "login_id", "username": "login_id",
+  "nama lengkap": "full_name", "nama": "full_name", "nama siswa": "full_name", "nama guru": "full_name",
+  "alamat email": "email", "email address": "email",
+  "peran": "role", "peran pengguna": "role", "jenis pengguna": "role",
+  "kata sandi": "password", "kata sandi awal": "password", "password awal": "password",
+  "nomor induk siswa": "nis", "nis siswa": "nis", "nomor induk nasional": "nisn", "nisn siswa": "nisn",
+  "nip": "employee_id", "nomor pegawai": "employee_id", "nip / nomor pegawai": "employee_id",
+  "tempat lahir": "birth_place", "tanggal lahir": "birth_date", "nomor hp": "phone", "no hp": "phone", "nomor telepon": "phone",
+};
+export function normalizeHeader(value: string) { const key = value.trim().toLowerCase().replace(/\s+/g, " "); return aliases[key] ?? key; }
 export function tableToCSV(records: string[][]): string { return records.map(row => row.map(cell => `"${cell.replaceAll('"', '""')}"`).join(",")).join("\r\n"); }
+
+export function parseTabularText(source: string): string[][] {
+  if (new TextEncoder().encode(source).length > 100_000) throw new Error("Berkas maksimal 100 KB.");
+  source = source.replace(/^\uFEFF/, "");
+  const firstLine = source.split(/\r?\n/, 1)[0];
+  const separator = firstLine.includes("\t") ? "\t" : firstLine.includes(";") ? ";" : ",";
+  const records: string[][] = [];
+  let cells: string[] = [], cell = "", quoted = false, closed = false;
+  const finishCell = () => { cells.push(cell); cell = ""; closed = false; };
+  const finishRow = () => { finishCell(); if (cells.some(value => value.trim())) records.push(cells); cells = []; };
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (quoted) {
+      if (char === '"') { if (source[i + 1] === '"') { cell += '"'; i++; } else { quoted = false; closed = true; } }
+      else cell += char;
+    } else if (char === separator) finishCell();
+    else if (char === "\n" || char === "\r") { if (char === "\r" && source[i + 1] === "\n") i++; finishRow(); }
+    else if (char === '"' && cell === "" && !closed) quoted = true;
+    else { if (closed || char === '"') throw new Error("Format tanda kutip CSV tidak valid."); cell += char; }
+  }
+  if (quoted) throw new Error("Ada tanda kutip CSV yang belum ditutup.");
+  finishRow();
+  return records;
+}
 
 export function validateUser(user: Partial<ImportUser>, create = true): string[] {
   const errors: string[] = [];
@@ -30,26 +63,7 @@ export function validateUser(user: Partial<ImportUser>, create = true): string[]
 
 // CSV and clipboard TSV share the same validation on browser and server.
 export function previewCSV(source: string): PreviewRow[] {
-  if (new TextEncoder().encode(source).length > 100_000) throw new Error("Berkas maksimal 100 KB.");
-  source = source.replace(/^\uFEFF/, "");
-  const firstLine = source.split(/\r?\n/, 1)[0];
-  const separator = firstLine.includes("\t") ? "\t" : firstLine.includes(";") ? ";" : ",";
-  const records: string[][] = [];
-  let cells: string[] = [], cell = "", quoted = false, closed = false;
-  const finishCell = () => { cells.push(cell); cell = ""; closed = false; };
-  const finishRow = () => { finishCell(); if (cells.some(value => value.trim())) records.push(cells); cells = []; };
-  for (let i = 0; i < source.length; i++) {
-    const char = source[i];
-    if (quoted) {
-      if (char === '"') { if (source[i + 1] === '"') { cell += '"'; i++; } else { quoted = false; closed = true; } }
-      else cell += char;
-    } else if (char === separator) finishCell();
-    else if (char === "\n" || char === "\r") { if (char === "\r" && source[i + 1] === "\n") i++; finishRow(); }
-    else if (char === '"' && cell === "" && !closed) quoted = true;
-    else { if (closed || char === '"') throw new Error("Format tanda kutip CSV tidak valid."); cell += char; }
-  }
-  if (quoted) throw new Error("Ada tanda kutip CSV yang belum ditutup.");
-  finishRow();
+  const records = parseTabularText(source);
   const header = records.shift()?.map(normalizeHeader) ?? [];
   if (new Set(header).size !== header.length || ["full_name", "role", "password"].some(key => !header.includes(key)) || header.some(key => !(csvColumns as readonly string[]).includes(key))) throw new Error("Periksa judul kolom. Wajib: Nama lengkap, Peran, Kata sandi. ID kosong dibuat otomatis. Gunakan kolom dari template; email dan data pribadi opsional.");
   if (!records.length || records.length > 50) throw new Error("Isi 1–50 pengguna per import.");

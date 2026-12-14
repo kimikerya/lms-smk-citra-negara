@@ -1,0 +1,4 @@
+login_id,full_name,email,role,password,nis,nisn,nik,nuptk,employee_id,birth_place,birth_date,phone
+siswa001,Budi Santoso,budi@example.com,Siswa,Awal#12345,12345001,0087654321,,,,Bandung,2009-04-12,081234567890
+siswa002,Siti Aminah,siti@example.com,Siswa,Awal#12345,12345002,0087654322,,,,Cimahi,2009-08-21,081234567891
+guru001,Andi Wijaya,andi@example.com,Guru,Awal#12345,,,,,198701012024011001,Garut,1987-01-01,081234567892

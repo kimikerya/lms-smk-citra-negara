@@ -56,6 +56,10 @@ func (r *Repository) Create(ctx context.Context, input CreateInput, createdBy ui
 		if err := roleCheck(ctx, q, createdBy, role, true); err != nil {
 			return err
 		}
+		var academicYearID uint64
+		if err := q.QueryRowContext(ctx, "SELECT id FROM academic_years WHERE id=? FOR UPDATE", input.AcademicYearID).Scan(&academicYearID); err != nil {
+			return err
+		}
 		if role == "teacher" {
 			if input.SubjectID == nil {
 				return membershipError("Pilih mata pelajaran Anda.")
