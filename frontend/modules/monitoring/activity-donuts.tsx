@@ -34,7 +34,7 @@ export function ActivityDonuts({report}:{report:ActivityReport}) {
   <div><span className="eyebrow">PARTISIPASI SISWA</span><h2>Ringkasan aktivitas siswa</h2><p className="muted">Jumlah kewajiban per siswa di seluruh kelas dan mapel terpilih, bukan jumlah siswa unik.</p></div>
   <div className="activity-donut-grid">
    <Donut title="Status pengumpulan tugas" description="Tugas yang sudah masuk dan kewajiban yang masih belum dikumpulkan." unit="tugas" slices={[
-    {label:"Masuk tepat waktu",value:Math.max(0,student.submitted-student.late),color:"#397ee8"},
+    {label:"Masuk tepat waktu",value:Math.max(0,student.submitted-student.late),color:"#D9472B"},
     {label:"Masuk terlambat",value:student.late,color:"#a16bdb"},
     {label:"Belum masuk · lewat tenggat",value:student.overdue,color:"#df725b"},
     {label:"Belum masuk · belum lewat tenggat",value:Math.max(0,student.tasks-student.submitted-student.overdue),color:"#a9b9d0"},
@@ -48,11 +48,11 @@ export function ActivityDonuts({report}:{report:ActivityReport}) {
   <div className="activity-donut-grid">
    <Donut title="Komposisi konten guru" description="Materi dan tugas yang diterbitkan serta asesmen yang dimulai pada periode terpilih. Tidak termasuk draf atau konten yang dihapus." unit="konten" slices={[
     {label:"Materi",value:teacher.materials,color:"#238c91"},
-    {label:"Tugas",value:teacher.tasks,color:"#397ee8"},
+    {label:"Tugas",value:teacher.tasks,color:"#D9472B"},
     {label:"Asesmen",value:teacher.exams,color:"#a16bdb"},
    ]}/>
    <Donut title="Progres penilaian jawaban" description="Jawaban tugas dan asesmen yang masuk. Sudah dinilai mencakup penilaian otomatis asesmen; nilai belum tentu sudah dirilis." unit="jawaban" slices={[
-    {label:"Sudah dinilai",value:teacher.graded,color:"#397ee8"},
+    {label:"Sudah dinilai",value:teacher.graded,color:"#D9472B"},
     {label:"Menunggu penilaian",value:teacher.pending,color:"#e4a53e"},
    ]}/>
   </div>
