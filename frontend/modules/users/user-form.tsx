@@ -23,7 +23,6 @@ export function UserForm({ user, returnTo, initialRole = "student" }: { user?: U
       <div className="form-grid">
         <Field name="full_name" label="Nama lengkap" defaultValue={user?.full_name} required maxLength={150} autoComplete="off" />
         <SelectField name="role" label="Peran pengguna" value={role} onChange={e => { const nextRole = e.target.value as Role; selectedRole.current = nextRole; setRole(nextRole); }} disabled={!!user} required hint={user ? "Peran akun tetap; penempatan siswa dan guru diatur pada detail kelas." : undefined}>{Object.entries(roleLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</SelectField>
-        <p className="form-message">ID internal dibuat otomatis oleh sistem dan tidak dapat diisi manual. Login menggunakan NIS atau NIP/nomor pegawai.</p>
         <Field name="email" label="Alamat email" type="email" defaultValue={user?.email} hint="Opsional. Login menggunakan NIS atau NIP/nomor pegawai, bukan email." maxLength={255} autoComplete="off" />
       </div>
       <h3 className="form-section-title">Data pribadi</h3><div className="form-grid"><Field label="Tempat lahir" name="birth_place" maxLength={100} defaultValue={user?.birth_place ?? ""} /><Field label="Tanggal lahir" name="birth_date" type="date" defaultValue={user?.birth_date ?? ""} /><Field label="Nomor HP" name="phone" type="tel" maxLength={25} autoComplete="off" defaultValue={user?.phone ?? ""} hint="Opsional, sertakan 0 atau kode negara di awal." /></div>
