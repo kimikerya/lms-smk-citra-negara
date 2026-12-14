@@ -36,25 +36,25 @@ h3 { font-size: 16px; font-weight: 650; }
 .icon-button:hover { background: var(--primary-soft); color: var(--blue); }
 .icon-tile { display: inline-grid; place-items: center; width: 42px; height: 42px; background: var(--primary-soft); color: var(--blue); border-radius: var(--radius-lg); flex-shrink: 0; }
 .login-page { min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); }
-.login-story { background: #1046ac; color: #fff; padding: 42px 54px 26px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.login-story { background: var(--primary); color: var(--primary-contrast); padding: 42px 54px 26px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
 .login-story::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#ffffff04 1px, transparent 1px), linear-gradient(90deg, #ffffff04 1px, transparent 1px); background-size: 42px 42px; pointer-events: none; }
 .login-story .brand { position: relative; }
 .login-story .brand-mark { background: #ffffff18; border: 1px solid #ffffff24; }
-.login-story .brand small { color: #c4d7f7; }
+.login-story .brand small { color: color-mix(in srgb, var(--primary-contrast) 78%, transparent); }
 .story-content { max-width: 500px; margin: auto 0; padding: 52px 0 24px; position: relative; }
 .story-content h1 { font-size: clamp(30px, 3.15vw, 47px); font-weight: 650; line-height: 1.24; letter-spacing: -1.3px; margin: 18px 0; }
-.story-content > p { color: #c5d9fc; font-size: 14px; max-width: 360px; line-height: 1.8; }
-.story-footer { color: #b6cef6; font-size: 12px; margin: 10px 0 0; position: relative; }
+.story-content > p { color: color-mix(in srgb, var(--primary-contrast) 82%, transparent); font-size: 14px; max-width: 360px; line-height: 1.8; }
+.story-footer { color: color-mix(in srgb, var(--primary-contrast) 76%, transparent); font-size: 12px; margin: 10px 0 0; position: relative; }
 .story-visual { height: 215px; position: relative; max-width: 390px; margin-top: 28px; }
 .visual-ring { position: absolute; width: 225px; height: 225px; border: 1px solid #ffffff20; border-radius: 50%; right: -10px; top: -15px; box-shadow: 0 0 0 28px #ffffff04, 0 0 0 55px #ffffff03; }
-.visual-card { position: relative; width: 290px; padding: 20px; border-radius: 15px; background: #fff; color: #203657; transform: rotate(-4deg); box-shadow: 0 16px 35px #052d7140; }
+.visual-card { position: relative; width: 290px; padding: 20px; border-radius: 15px; background: var(--surface); color: var(--text-primary); transform: rotate(-4deg); box-shadow: 0 16px 35px #3a120d40; }
 .visual-card .icon-tile { width: 34px; height: 34px; border-radius: var(--radius-md); vertical-align: middle; margin-right: 9px; }
 .visual-card strong { font-size: 12px; }
-.visual-line { width: 90%; height: 6px; background: #e9eef8; border-radius: 4px; margin-top: 18px; }
+.visual-line { width: 90%; height: 6px; background: var(--primary-soft); border-radius: 4px; margin-top: 18px; }
 .visual-line.short { width: 60%; margin-top: 9px; }
-.visual-check { color: #00885c; margin-top: 22px; font-size: 12px; display: flex; gap: 8px; }
-.visual-check span { color: #60718d; font-size: 12px; }
-.floating-label { position: absolute; bottom: 5px; right: 0; background: #e8f2ff; color: #1754ad; padding: 12px 18px; border-radius: 10px; font-weight: 650; font-size: 12px; box-shadow: 0 8px 20px #06296833; display: flex; gap: 10px; align-items: center; }
+.visual-check { color: var(--link); margin-top: 22px; font-size: 12px; display: flex; gap: 8px; }
+.visual-check span { color: var(--text-secondary); font-size: 12px; }
+.floating-label { position: absolute; bottom: 5px; right: 0; background: var(--primary-soft); color: var(--link); padding: 12px 18px; border-radius: 10px; font-weight: 650; font-size: 12px; box-shadow: 0 8px 20px #3a120d33; display: flex; gap: 10px; align-items: center; }
 .login-panel { display: flex; flex-direction: column; align-items: center; padding: 50px; position: relative; }
 .login-theme-control { position: absolute; top: 24px; right: 24px; display: flex; align-items: center; gap: 10px; }
 .login-back-link { min-height: 36px; padding: 6px 12px; font-size: 13px; }
