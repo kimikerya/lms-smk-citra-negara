@@ -43,7 +43,7 @@ func activeClass(ctx context.Context, q database.Querier, id uint64) error {
 }
 func roleCheck(ctx context.Context, q database.Querier, id uint64, role string, active bool) error {
 	var actual, status string
-	err := q.QueryRowContext(ctx, "SELECT role, status FROM users WHERE id = ? AND deleted_at IS NULL FOR SHARE", id).Scan(&actual, &status)
+	err := q.QueryRowContext(ctx, "SELECT role, status FROM users WHERE id = ? AND deleted_at IS NULL FOR UPDATE", id).Scan(&actual, &status)
 	if errors.Is(err, sql.ErrNoRows) {
 		return membershipError("pengguna tidak ditemukan")
 	}
